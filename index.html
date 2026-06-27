@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TendaQu — Sewa Tenda Praktis & Terjangkau</title>
+  <meta name="description" content="Sewa tenda untuk acara outdoor, camping, pernikahan, dan event. Beragam ukuran, harga mulai dari 100K/hari. Booking cepat via WhatsApp." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⛺%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #c2410c;       /* orange-700 */
+      --primary-light: #ea580c;
+      --primary-soft: #fff7ed;
+      --bg: #fafaf9;            /* stone-50 */
+      --bg-soft: #f5f5f4;
+      --border: #e7e5e4;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: #1c1917;
+      overflow-x: hidden;
+    }
+    .display-font { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+    /* Decorative mountain wave */
+    .wave-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at top right, rgba(234,88,12,0.08), transparent 50%),
+        radial-gradient(ellipse at bottom left, rgba(194,65,12,0.06), transparent 50%);
+    }
+    .mountain-svg {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 0;
+      pointer-events: none; opacity: 0.15;
+    }
+
+    /* Hero text gradient */
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #fb923c 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Card hover */
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 50px -20px rgba(194,65,12,0.25);
+      border-color: var(--primary-light);
+    }
+
+    /* Pill button */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white; font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 4px 14px -4px rgba(194,65,12,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -10px rgba(194,65,12,0.6);
+    }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Popular badge */
+    .badge-popular {
+      position: absolute; top: 12px; right: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tent emoji animation */
+    .tent-float {
+      animation: tent-bob 4s ease-in-out infinite;
+    }
+    @keyframes tent-bob {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50%     { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee { animation: marquee 30s linear infinite; }
+
+    /* Section divider */
+    .divider-tilt {
+      transform: rotate(-2deg) scale(1.05);
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/80 border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 text-lg font-bold display-font">
+        <span class="text-2xl">⛺</span>
+        <span class="text-stone-900">Tenda</span><span class="text-primary">Qu</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#home"     class="text-stone-700 hover:text-primary transition">Beranda</a>
+        <a href="#katalog"  class="text-stone-700 hover:text-primary transition">Katalog</a>
+        <a href="#keuntungan" class="text-stone-700 hover:text-primary transition">Keuntungan</a>
+        <a href="#testimoni" class="text-stone-700 hover:text-primary transition">Testimoni</a>
+        <a href="#kontak"   class="text-stone-700 hover:text-primary transition">Kontak</a>
+      </div>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"
+         class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1s-1.2-.4-2.3-1.4c-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="relative pt-32 pb-24 overflow-hidden">
+    <div class="wave-bg"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-primary text-xs font-semibold mb-6">
+            🎉 Promo: Diskon 20% untuk booking minggu ini
+          </span>
+          <h1 class="display-font text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-stone-900">
+            Tenda untuk<br />
+            <span class="text-gradient">setiap acara</span> kamu.
+          </h1>
+          <p class="mt-6 text-lg text-stone-600 max-w-lg leading-relaxed">
+            Sewa tenda berkualitas untuk camping, pernikahan, event kantor, atau gathering.
+            Beragam ukuran, harga terjangkau, antar-jemput gratis area Jabodetabek.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#katalog" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-lg">
+              Lihat Katalog
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#kontak" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-stone-300 hover:border-primary text-stone-800 font-medium transition">
+              Tanya Dulu
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="mt-12 grid grid-cols-3 gap-6 max-w-md">
+            <div>
+              <p class="display-font text-2xl font-bold text-stone-900">500+</p>
+              <p class="text-xs text-stone-500">Acara terselenggara</p>
+            </div>
+            <div>
+              <p class="display-font text-2xl font-bold text-stone-900">4.9★</p>
+              <p class="text-xs text-stone-500">Rating pelanggan</p>
+            </div>
+            <div>
+              <p class="display-font text-2xl font-bold text-stone-900">24/7</p>
+              <p class="text-xs text-stone-500">Siap antar</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero illustration -->
+        <div class="reveal relative flex items-center justify-center">
+          <div class="relative w-full max-w-md aspect-square">
+            <div class="absolute inset-0 bg-gradient-to-br from-orange-200 to-orange-100 rounded-full blur-3xl opacity-60"></div>
+            <div class="absolute inset-0 flex items-center justify-center tent-float">
+              <div class="text-center">
+                <div class="text-9xl">⛺</div>
+                <div class="mt-4 flex justify-center gap-2">
+                  <span class="text-3xl">🏕️</span>
+                  <span class="text-3xl">🔥</span>
+                  <span class="text-3xl">🌲</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mountain silhouette -->
+    <svg class="mountain-svg" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 60 L240 20 L480 50 L720 10 L960 40 L1200 25 L1440 55 L1440 100 L0 100 Z" fill="#c2410c"/>
+    </svg>
+  </section>
+
+  <!-- KATALOG -->
+  <section id="katalog" class="relative py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-primary font-semibold text-sm mb-3">// KATALOG</p>
+        <h2 class="display-font text-4xl md:text-5xl font-extrabold text-stone-900 mb-4">
+          Pilih tenda sesuai kebutuhan
+        </h2>
+        <p class="text-stone-600 max-w-2xl mx-auto">
+          Dari camping sederhana sampai event gathering 500 orang — semua ada.
+        </p>
+      </div>
+
+      <div class="reveal grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="card rounded-2xl p-6 relative overflow-hidden">
+          <div class="text-5xl mb-4">⛺</div>
+          <h3 class="display-font text-xl font-bold text-stone-900 mb-2">Tenda Dome 2P</h3>
+          <p class="text-stone-600 text-sm mb-4">Cocok untuk camping berdua. Ringan, mudah dipasang dalam 5 menit.</p>
+          <ul class="text-xs text-stone-500 space-y-1 mb-6">
+            <li>✓ Kapasitas 2 orang</li>
+            <li>✓ Anti hujan & anti angin</li>
+            <li>✓ Bonus matras + sleeping bag</li>
+          </ul>
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-stone-500">Mulai dari</p>
+              <p class="display-font text-2xl font-extrabold text-primary">Rp 100K<span class="text-sm font-medium text-stone-500">/hari</span></p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20sewa%20Tenda%20Dome%202P" target="_blank" rel="noopener"
+               class="btn-primary px-4 py-2 rounded-lg text-sm">Sewa</a>
+          </div>
+        </article>
+
+        <!-- Card 2 (popular) -->
+        <article class="card rounded-2xl p-6 relative overflow-hidden">
+          <span class="badge-popular">⭐ POPULER</span>
+          <div class="text-5xl mb-4">🏕️</div>
+          <h3 class="display-font text-xl font-bold text-stone-900 mb-2">Tenda Family 4P</h3>
+          <p class="text-stone-600 text-sm mb-4">Buat family camping. Ada 1 ruang tidur + 1 ruang tengah buat duduk-duduk.</p>
+          <ul class="text-xs text-stone-500 space-y-1 mb-6">
+            <li>✓ Kapasitas 4 orang</li>
+            <li>✓ Double layer anti bocor</li>
+            <li>✓ Bonus lampu LED + karpet</li>
+          </ul>
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-stone-500">Mulai dari</p>
+              <p class="display-font text-2xl font-extrabold text-primary">Rp 175K<span class="text-sm font-medium text-stone-500">/hari</span></p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20sewa%20Tenda%20Family%204P" target="_blank" rel="noopener"
+               class="btn-primary px-4 py-2 rounded-lg text-sm">Sewa</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card rounded-2xl p-6 relative overflow-hidden">
+          <div class="text-5xl mb-4">🎪</div>
+          <h3 class="display-font text-xl font-bold text-stone-900 mb-2">Tenda Event 6×8m</h3>
+          <p class="text-stone-600 text-sm mb-4">Untuk pesta pernikahan, gathering, atau bazaar. Bisa muat 50–60 orang.</p>
+          <ul class="text-xs text-stone-500 space-y-1 mb-6">
+            <li>✓ Kapasitas 50–60 orang</li>
+            <li>✓ Tersedia dekorasi (opsional)</li>
+            <li>✓ Free pasang & bongkar</li>
+          </ul>
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-stone-500">Mulai dari</p>
+              <p class="display-font text-2xl font-extrabold text-primary">Rp 850K<span class="text-sm font-medium text-stone-500">/hari</span></p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20sewa%20Tenda%20Event" target="_blank" rel="noopener"
+               class="btn-primary px-4 py-2 rounded-lg text-sm">Sewa</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card rounded-2xl p-6 relative overflow-hidden">
+          <div class="text-5xl mb-4">🌄</div>
+          <h3 class="display-font text-xl font-bold text-stone-900 mb-2">Tenda Geodesic</h3>
+          <p class="text-stone-600 text-sm mb-4">Tenda sferis Instagramable. Cocok buat glamping atau event estetik.</p>
+          <ul class="text-xs text-stone-500 space-y-1 mb-6">
+            <li>✓ Diameter 5m, muat 6–8 orang</li>
+            <li>✓ Transparan (bisa lihat bintang)</li>
+            <li>✓ Sudah termasuk AC portable</li>
+          </ul>
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-stone-500">Mulai dari</p>
+              <p class="display-font text-2xl font-extrabold text-primary">Rp 1.5jt<span class="text-sm font-medium text-stone-500">/hari</span></p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20sewa%20Tenda%20Geodesic" target="_blank" rel="noopener"
+               class="btn-primary px-4 py-2 rounded-lg text-sm">Sewa</a>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card rounded-2xl p-6 relative overflow-hidden">
+          <div class="text-5xl mb-4">🎉</div>
+          <h3 class="display-font text-xl font-bold text-stone-900 mb-2">Tenda Rokok / Sarnafil</h3>
+          <p class="text-stone-600 text-sm mb-4">Buat tenda hajatan, pernikahan, atau acara resmi. Custom ukuran.</p>
+          <ul class="text-xs text-stone-500 space-y-1 mb-6">
+            <li>✓ Ukuran custom 3×4m sampai 10×20m</li>
+            <li>✓ Pilih warna putih, krem, atau custom</li>
+            <li>✓ Free rias & dekor (opsional)</li>
+          </ul>
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-stone-500">Mulai dari</p>
+              <p class="display-font text-2xl font-extrabold text-primary">Rp 1.2jt<span class="text-sm font-medium text-stone-500">/hari</span></p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20sewa%20Tenda%20Rokok" target="_blank" rel="noopener"
+               class="btn-primary px-4 py-2 rounded-lg text-sm">Sewa</a>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card rounded-2xl p-6 relative overflow-hidden">
+          <div class="text-5xl mb-4">🏞️</div>
+          <h3 class="display-font text-xl font-bold text-stone-900 mb-2">Paket Camping Komplit</h3>
+          <p class="text-stone-600 text-sm mb-4">Tenda + matras + sleeping bag + kompor + makanan. Tinggal bawa badan.</p>
+          <ul class="text-xs text-stone-500 space-y-1 mb-6">
+            <li>✓ All-in untuk 4 orang</li>
+            <li>✓ Free antar ke basecamp</li>
+            <li>✓ Bisa tambah guide (opsional)</li>
+          </ul>
+          <div class="flex items-end justify-between">
+            <div>
+              <p class="text-xs text-stone-500">Mulai dari</p>
+              <p class="display-font text-2xl font-extrabold text-primary">Rp 450K<span class="text-sm font-medium text-stone-500">/hari</span></p>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20Paket%20Camping%20Komplit" target="_blank" rel="noopener"
+               class="btn-primary px-4 py-2 rounded-lg text-sm">Sewa</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNTUNGAN -->
+  <section id="keuntungan" class="relative py-24 bg-stone-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-primary font-semibold text-sm mb-3">// KENAPA KAMI</p>
+        <h2 class="display-font text-4xl md:text-5xl font-extrabold text-stone-900 mb-4">
+          Yang bikin kamu balik lagi
+        </h2>
+      </div>
+
+      <div class="reveal grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center p-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-orange-100 flex items-center justify-center text-3xl mb-4">🚚</div>
+          <h3 class="display-font font-bold text-stone-900 mb-2">Antar Jemput</h3>
+          <p class="text-sm text-stone-600">Free ongkir area Jabodetabek. Tenda dianter tepat waktu.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-orange-100 flex items-center justify-center text-3xl mb-4">🧼</div>
+          <h3 class="display-font font-bold text-stone-900 mb-2">Bersih & Wangi</h3>
+          <p class="text-sm text-stone-600">Semua tenda dicuci sebelum & sesudah dipakai. Gak bau apek.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-orange-100 flex items-center justify-center text-3xl mb-4">💸</div>
+          <h3 class="display-font font-bold text-stone-900 mb-2">Harga Bersaing</h3>
+          <p class="text-sm text-stone-600">Garansi harga termurah untuk kualitas yang sama.</p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-orange-100 flex items-center justify-center text-3xl mb-4">🛠️</div>
+          <h3 class="display-font font-bold text-stone-900 mb-2">Free Pasang</h3>
+          <p class="text-sm text-stone-600">Tim kami yang pasang & bongkar. Kamu tinggal santai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section id="testimoni" class="relative py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-primary font-semibold text-sm mb-3">// TESTIMONI</p>
+        <h2 class="display-font text-4xl md:text-5xl font-extrabold text-stone-900 mb-4">
+          Kata mereka yang udah nyewa
+        </h2>
+      </div>
+
+      <div class="reveal grid md:grid-cols-3 gap-6">
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-1 text-yellow-500 mb-3">★★★★★</div>
+          <p class="text-stone-700 text-sm mb-4">"Tenda buat camping di Puncak, bersih banget. Petugasnya ramah, anterin sampe lokasi. Recommended!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center font-bold text-primary">R</div>
+            <div>
+              <p class="font-semibold text-stone-900 text-sm">Rina W.</p>
+              <p class="text-xs text-stone-500">Camping Puncak, Mei 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-1 text-yellow-500 mb-3">★★★★★</div>
+          <p class="text-stone-700 text-sm mb-4">"Sewa tenda event buat gathering kantor 80 orang. Pasangnya rapi, hasilnya bagus banget di foto."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center font-bold text-primary">A</div>
+            <div>
+              <p class="font-semibold text-stone-900 text-sm">Andika P.</p>
+              <p class="text-xs text-stone-500">Gathering kantor, Apr 2026</p>
+            </div>
+          </div>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center gap-1 text-yellow-500 mb-3">★★★★★</div>
+          <p class="text-stone-700 text-sm mb-4">"Tenda geodesic-nya estetik parah buat prewedding. Tim-nya sabar setting di tengah hutan."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-200 flex items-center justify-center font-bold text-primary">D</div>
+            <div>
+              <p class="font-semibold text-stone-900 text-sm">Dinda & Rio</p>
+              <p class="text-xs text-stone-500">Prewedding, Mar 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="relative py-24 bg-stone-900 text-white overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <div class="reveal">
+        <p class="text-orange-400 font-semibold text-sm mb-3">// SIAP BOOKING?</p>
+        <h2 class="display-font text-4xl md:text-5xl font-extrabold mb-6">
+          Tenda kamu siap dalam 24 jam
+        </h2>
+        <p class="text-stone-300 text-lg mb-10 max-w-2xl mx-auto">
+          Chat langsung via WhatsApp. Kirim aja: jenis tenda, tanggal, jumlah orang, lokasi.
+          Kami balas dalam 5 menit (jam kerja).
+        </p>
+        <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20tanya%20sewa%20tenda"
+           target="_blank" rel="noopener"
+           class="btn-primary inline-flex items-center gap-3 px-8 py-4 rounded-xl text-lg">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1s-1.2-.4-2.3-1.4c-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.4 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+          Chat WhatsApp Sekarang
+        </a>
+        <div class="mt-12 flex flex-wrap justify-center gap-6 text-sm text-stone-400">
+          <div class="flex items-center gap-2">
+            <span>📍</span> Jakarta · Bogor · Depok · Tangerang · Bekasi
+          </div>
+          <div class="flex items-center gap-2">
+            <span>🕐</span> Open 07.00 – 22.00 WIB
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-950 text-stone-500 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm">© <span id="year"></span> TendaQu — Sewa Tenda Praktis & Terjangkau</p>
+      <p class="text-xs font-mono">Built by Samantha 👻</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
